@@ -20,16 +20,20 @@
     .cast-group { background: rgba(255,255,255,.94); border-radius: 24px; box-shadow: 0 8px 28px rgba(35,55,80,.07); }
     .cast-group.low { border-top: 5px solid #42a889; }
     .cast-group.high { border-top: 5px solid #df8068; }
-    .cast-bubble { --accent:#4c91bd; --pale:#edf8f3; width:132px; min-height:132px; flex:0 0 132px; padding:12px; border:2px solid var(--accent); border-radius:50%; background:radial-gradient(circle at 32% 25%,#fff 0%,var(--pale) 78%); box-shadow:0 6px 16px rgba(35,55,80,.09); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; cursor:pointer; transition:transform .2s,box-shadow .2s; }
+    .cast-bubble { --accent:#4c91bd; --pale:#edf8f3; width:132px; min-height:132px; flex:0 0 132px; padding:12px; border:2px solid var(--accent); border-radius:50%; background:radial-gradient(circle at 32% 25%,#fff 0%,var(--pale) 78%); box-shadow:0 6px 16px rgba(35,55,80,.09); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; cursor:default; transition:transform .2s,box-shadow .2s; }
     .cast-bubble:hover,.cast-bubble:focus-visible { transform:scale(1.05); box-shadow:0 12px 25px rgba(35,55,80,.17); outline:3px solid #e8751940; }
     .bubble-icon { display:flex; align-items:center; justify-content:center; width:40px; height:40px; font-size:25px; line-height:1; margin-bottom:5px; }
     .bubble-icon svg { width:38px; height:38px; }
     .bubble-name { color:#33465b; font-size:11px; font-weight:700; line-height:1.3; }
     .bubble-risk { margin-top:5px; padding:3px 7px; border-radius:20px; font-size:9px; font-weight:700; }
+    .bubble-wrap { position:relative; display:flex; flex-direction:column; align-items:center; z-index:1; }
+    .bubble-wrap:hover,.bubble-wrap:focus-within { z-index:30; }
+    .cast-detail { display:none; position:absolute; top:calc(100% + 10px); left:50%; transform:translateX(-50%); width:260px; max-width:82vw; border-radius:12px; background:#20364e; padding:16px; color:#fff; text-align:left; font-size:12px; line-height:1.6; box-shadow:0 14px 35px rgba(0,0,0,.22); z-index:50; pointer-events:none; }
+    .bubble-wrap:hover .cast-detail,.bubble-wrap:focus-within .cast-detail { display:block; }
     .kidney-art { width:165px; height:180px; }
     .legend-dot { width:11px; height:11px; border-radius:50%; display:inline-block; }
     @media(max-width:640px) { .cast-bubble { width:112px; min-height:112px; flex-basis:112px; } .bubble-name { font-size:10px; } }
-    @media print { .no-print { display:none!important; } body { background:#fff!important; } .cast-group { box-shadow:none; break-inside:avoid; } }
+    @media print { .no-print { display:none!important; } body { background:#fff!important; } .cast-group { box-shadow:none; break-inside:avoid; } .cast-detail { display:none!important; } }
   </style>
 </head>
 <body class="min-h-screen antialiased">
@@ -53,13 +57,13 @@
       <div class="p-6 sm:p-10 lg:p-12">
         <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-400/10 border border-orange-300/30 text-orange-300 text-xs font-bold uppercase tracking-widest mb-5"><i class="fa-solid fa-microscope" aria-hidden="true"></i> Clinical Review · Dogs &amp; Cats</div>
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight max-w-4xl">Veterinary Clinical Guide: Urinary Casts</h1>
-        <p class="text-slate-300 text-base sm:text-lg leading-relaxed mt-5 max-w-3xl">Clinical classification and recommended follow-up investigations. Select or focus a cast icon to view its clinical context and suggested next steps.</p>
-        <div class="mt-7 flex flex-wrap gap-3 text-xs sm:text-sm text-slate-200"><span class="rounded-full bg-white/10 px-3 py-2"><i class="fa-solid fa-dog text-orange-300 mr-2"></i>Canine</span><span class="rounded-full bg-white/10 px-3 py-2"><i class="fa-solid fa-cat text-orange-300 mr-2"></i>Feline</span><span class="rounded-full bg-white/10 px-3 py-2"><i class="fa-solid fa-kidneys text-orange-300 mr-2"></i>Urinalysis reference</span></div>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed mt-5 max-w-3xl">Clinical classification and recommended follow-up investigations. Move the pointer over a cast bubble to view its recommended next step.</p>
+        <div class="mt-7 flex flex-wrap gap-3 text-xs sm:text-sm text-slate-200"><span class="rounded-full bg-white/10 px-3 py-2"><i class="fa-solid fa-dog text-orange-300 mr-2"></i>Canine</span><span class="rounded-full bg-white/10 px-3 py-2"><i class="fa-solid fa-cat text-orange-300 mr-2"></i>Feline</span><span class="rounded-full bg-white/10 px-3 py-2"><i class="fa-solid fa-microscope text-orange-300 mr-2"></i>Urinalysis reference</span></div>
       </div>
     </section>
 
     <section class="report-section mb-10" aria-labelledby="cast-classification-title">
-      <div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 rounded-xl bg-orange-100 text-brandOrange flex items-center justify-center"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span><div><h2 id="cast-classification-title" class="text-2xl sm:text-3xl font-bold">Cast classification &amp; clinical interpretation</h2><p class="text-sm text-slate-500 mt-1">Choose a cast bubble to show its attention level and follow-up guidance.</p></div></div>
+      <div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 rounded-xl bg-orange-100 text-brandOrange flex items-center justify-center"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span><div><h2 id="cast-classification-title" class="text-2xl sm:text-3xl font-bold">Cast classification &amp; clinical interpretation</h2><p class="text-sm text-slate-500 mt-1">Hover over or keyboard-focus a cast bubble to view its recommended next step.</p></div></div>
       <div class="grid grid-cols-1 lg:grid-cols-[1fr_190px_1fr] gap-5 items-stretch">
         <section class="cast-group low p-5 sm:p-6" aria-labelledby="low-title">
           <div class="text-center mb-4"><div class="text-2xl mb-2">🟢 🩺</div><h3 id="low-title" class="text-lg font-bold text-emerald-700">Not necessarily indicative of clinically significant renal injury</h3></div>
@@ -79,25 +83,12 @@
     </section>
 
     <section class="report-section mb-10" aria-labelledby="attention-levels">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
-        <h2 id="attention-levels" class="text-xl sm:text-2xl font-bold mb-4">Attention level legend</h2>
-        <div class="flex flex-wrap gap-x-7 gap-y-3 text-sm text-slate-600"><span><i class="legend-dot bg-emerald-600 mr-2"></i>Level I – Low</span><span><i class="legend-dot bg-amber-500 mr-2"></i>Level II – Moderate</span><span><i class="legend-dot bg-orange-600 mr-2"></i>Level III – High</span><span><i class="legend-dot bg-rose-700 mr-2"></i>Level IV – Very High</span></div>
-      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm"><h2 id="attention-levels" class="text-xl sm:text-2xl font-bold mb-4">Attention level legend</h2><div class="flex flex-wrap gap-x-7 gap-y-3 text-sm text-slate-600"><span><i class="legend-dot bg-emerald-600 mr-2"></i>Level I – Low</span><span><i class="legend-dot bg-amber-500 mr-2"></i>Level II – Moderate</span><span><i class="legend-dot bg-orange-600 mr-2"></i>Level III – High</span><span><i class="legend-dot bg-rose-700 mr-2"></i>Level IV – Very High</span></div></div>
     </section>
 
     <section class="report-section mb-10" aria-labelledby="clinical-notes">
       <div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 rounded-xl bg-orange-100 text-brandOrange flex items-center justify-center"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span><h2 id="clinical-notes" class="text-2xl sm:text-3xl font-bold">Clinical interpretation notes</h2></div>
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-4 text-slate-700 leading-7">
-        <p><strong>Hyaline casts:</strong> Small numbers may occur in concentrated urine and do not necessarily indicate clinically significant renal injury; they may also be seen in healthy animals.</p>
-        <p><strong>Fatty casts:</strong> Interpret with caution. Distinguish true fatty casts from free lipid droplets or lipid-containing hyaline casts.</p>
-        <p><strong>Fine granular casts:</strong> Small numbers may be transient and should be interpreted with other urinalysis and clinical findings.</p>
-        <p><strong>Coarse granular casts:</strong> Even small numbers may have pathological significance and suggest tubular epithelial degeneration or renal tubular injury.</p>
-        <p><strong>Waxy casts:</strong> Considered pathologically significant; they may be associated with advanced cast degeneration and reduced tubular urine flow, including in acute kidney injury (AKI) or chronic kidney disease (CKD).</p>
-        <p><strong>Cellular / epithelial casts:</strong> May indicate renal tubular epithelial injury. Confirm that cells are embedded in a cylindrical cast matrix: free epithelial cells are shed cells, whereas epithelial cell casts form when cells become embedded in the renal tubular cast matrix.</p>
-        <p><strong>RBC casts:</strong> Suggest intrarenal bleeding and may be associated with glomerular or renal vascular lesions.</p>
-        <p><strong>Hemoglobin casts:</strong> May be associated with intravascular hemolysis and hemoglobin-related renal injury. Differentiate hemoglobinuria from myoglobinuria.</p>
-        <p><strong>WBC casts:</strong> Suggest renal tubular or interstitial inflammation. Consider pyelonephritis and other inflammatory conditions.</p>
-      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-4 text-slate-700 leading-7"><p><strong>Hyaline casts:</strong> Small numbers may occur in concentrated urine and do not necessarily indicate clinically significant renal injury; they may also be seen in healthy animals.</p><p><strong>Fatty casts:</strong> Interpret with caution. Distinguish true fatty casts from free lipid droplets or lipid-containing hyaline casts.</p><p><strong>Fine granular casts:</strong> Small numbers may be transient and should be interpreted with other urinalysis and clinical findings.</p><p><strong>Coarse granular casts:</strong> Even small numbers may have pathological significance and suggest tubular epithelial degeneration or renal tubular injury.</p><p><strong>Waxy casts:</strong> Considered pathologically significant; they may be associated with advanced cast degeneration and reduced tubular urine flow, including in acute kidney injury (AKI) or chronic kidney disease (CKD).</p><p><strong>Cellular / epithelial casts:</strong> May indicate renal tubular epithelial injury. Confirm that cells are embedded in a cylindrical cast matrix: free epithelial cells are shed cells, whereas epithelial cell casts form when cells become embedded in the renal tubular cast matrix.</p><p><strong>RBC casts:</strong> Suggest intrarenal bleeding and may be associated with glomerular or renal vascular lesions.</p><p><strong>Hemoglobin casts:</strong> Consider possible hemolytic disorders and hemoglobinuric renal injury; distinguish hemoglobinuria from myoglobinuria as clinically appropriate.</p><p><strong>WBC casts:</strong> Suggest renal tubular or interstitial inflammation. Consider pyelonephritis and other inflammatory conditions.</p></div>
     </section>
 
     <aside class="mb-8 rounded-2xl border border-orange-200 bg-orange-50 p-4 sm:p-5 flex gap-3 text-sm leading-relaxed text-slate-700"><i class="fa-solid fa-triangle-exclamation text-brandOrange mt-0.5" aria-hidden="true"></i><p><strong>Clinical note:</strong> This educational guide is not a diagnosis or substitute for veterinary assessment. Interpret urinary casts together with urine chemistry, clinical signs, renal function parameters, sample quality and other diagnostic findings. Follow-up testing should be selected by the attending veterinarian.</p></aside>
@@ -107,47 +98,36 @@
 
   <script>
     const casts = [
-      {group:'low', name:'Hyaline Casts', icon:'💧', level:'Level I – Low', color:'#279c78', bg:'#e4f5ed', summary:'Small numbers may occur in concentrated urine and do not necessarily indicate clinically significant renal injury.', next:'Small numbers may be seen in the concentrated urine of healthy animals.'},
-      {group:'low', name:'Fatty Casts', icon:'🟡', level:'Level II – Moderate', color:'#b78217', bg:'#fff3d4', summary:'Interpret with caution. Distinguish true fatty casts from free lipid droplets or lipid-containing hyaline casts.', next:'Differentiate true fatty casts from hyaline casts with lipid droplets attached to their surface.'},
-      {group:'low', name:'Fine Granular Casts', icon:'🫧', level:'Level I–II – Low to Moderate', color:'#b78217', bg:'#fff3d4', summary:'Small numbers may be transient and do not necessarily indicate clinically significant renal injury.', next:'Small numbers may be a transient finding and should be interpreted in conjunction with other parameters.'},
-      {group:'high', name:'Coarse Granular Casts', icon:'🫧', level:'Level III – High', color:'#e47b39', bg:'#fff0e3', summary:'Even small numbers may have pathological significance and suggest tubular epithelial degeneration or renal tubular injury.', next:'Investigate for possible renal tubular injury.'},
-      {group:'high', name:'Waxy Casts', icon:'🪨', level:'Level III – High', color:'#e47b39', bg:'#fff0e3', summary:'Even small numbers are considered pathologically significant and may be associated with advanced cast degeneration and reduced tubular urine flow.', next:'May be observed in acute kidney injury (AKI) or chronic kidney disease (CKD).'},
-      {group:'high', name:'Cellular / Epithelial Casts', icon:'🔬', level:'Level III – High', color:'#e47b39', bg:'#fff0e3', summary:'Even small numbers may indicate renal tubular epithelial injury. Confirm that cells are embedded in a cylindrical cast matrix.', next:'Suggests acute renal tubular injury. Distinguish casts from free shed epithelial cells.'},
-      {group:'high', name:'RBC Casts', icon:'🩸', level:'Level III–IV – High', color:'#c94f58', bg:'#fde8e9', summary:'Even small numbers are pathologically significant and suggest intrarenal bleeding, potentially associated with glomerular or renal vascular lesions.', next:'Investigate for possible glomerular or renal vascular lesions.'},
-      {group:'high', name:'Hemoglobin Casts', icon:'🔴', level:'Level III–IV – High', color:'#c94f58', bg:'#fde8e9', summary:'May be associated with intravascular hemolysis and hemoglobin-related renal injury. Differentiate hemoglobinuria from myoglobinuria.', next:'Investigate for hemolytic disorders and hemoglobinuric renal injury.'},
-      {group:'high', name:'WBC Casts', icon:'⚪', level:'Level III–IV – High', color:'#c94f58', bg:'#fde8e9', summary:'Even small numbers are pathologically significant and suggest renal tubular or interstitial inflammation. Consider pyelonephritis and other inflammatory conditions.', next:'Prioritize investigation for infectious diseases such as pyelonephritis.'}
+      {group:'low', name:'Hyaline Casts', icon:'💧', level:'Level I – Low', color:'#279c78', bg:'#e4f5ed', next:'Small numbers may be seen in the concentrated urine of healthy animals.'},
+      {group:'low', name:'Fatty Casts', icon:'🟡', level:'Level II – Moderate', color:'#b78217', bg:'#fff3d4', next:'Differentiate true fatty casts from hyaline casts with lipid droplets attached to their surface.'},
+      {group:'low', name:'Fine Granular Casts', icon:'🫧', level:'Level I–II – Low to Moderate', color:'#b78217', bg:'#fff3d4', next:'Small numbers may be a transient finding and should be interpreted in conjunction with other parameters.'},
+      {group:'high', name:'Coarse Granular Casts', icon:'🫧', level:'Level III – High', color:'#e47b39', bg:'#fff0e3', next:'Investigate for possible renal tubular injury.'},
+      {group:'high', name:'Waxy Casts', icon:'🪨', level:'Level III – High', color:'#e47b39', bg:'#fff0e3', next:'May be observed in acute kidney injury (AKI) or chronic kidney disease (CKD).'},
+      {group:'high', name:'Cellular / Epithelial Casts', icon:'🔬', level:'Level III – High', color:'#e47b39', bg:'#fff0e3', next:'Suggests acute renal tubular injury. Distinguish casts from free shed epithelial cells.'},
+      {group:'high', name:'RBC Casts', icon:'🩸', level:'Level III–IV – High', color:'#c94f58', bg:'#fde8e9', next:'Investigate for possible glomerular or renal vascular lesions.'},
+      {group:'high', name:'Hemoglobin Casts', icon:'🔴', level:'Level III–IV – High', color:'#c94f58', bg:'#fde8e9', next:'Investigate for hemolytic disorders and hemoglobinuric renal injury.'},
+      {group:'high', name:'WBC Casts', icon:'⚪', level:'Level III–IV – High', color:'#c94f58', bg:'#fde8e9', next:'Prioritize investigation for infectious diseases such as pyelonephritis.'}
     ];
-    function makeBubble(cast, index) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'cast-bubble';
-      button.style.setProperty('--accent', cast.group === 'low' ? '#42a889' : '#df8068');
-      button.style.setProperty('--pale', cast.group === 'low' ? '#edf8f3' : '#fff2ed');
-      button.setAttribute('aria-expanded', 'false');
-      button.setAttribute('aria-controls', `cast-detail-${index}`);
-      button.innerHTML = `<span class="bubble-icon" aria-hidden="true">${cast.icon}</span><span class="bubble-name">${cast.name}</span><span class="bubble-risk" style="color:${cast.color};background:${cast.bg}">${cast.level}</span>`;
-      button.addEventListener('click', () => {
-        const details = document.getElementById(`cast-detail-${index}`);
-        const willOpen = details.hidden;
-        document.querySelectorAll('.cast-detail').forEach(panel => panel.hidden = true);
-        document.querySelectorAll('.cast-bubble').forEach(item => item.setAttribute('aria-expanded', 'false'));
-        details.hidden = !willOpen;
-        button.setAttribute('aria-expanded', String(willOpen));
-      });
+    function makeBubble(cast) {
       const wrapper = document.createElement('div');
-      wrapper.className = 'relative flex flex-col items-center';
-      wrapper.appendChild(button);
+      wrapper.className = 'bubble-wrap';
+      const bubble = document.createElement('article');
+      bubble.className = 'cast-bubble';
+      bubble.tabIndex = 0;
+      bubble.setAttribute('aria-label', `${cast.name}, ${cast.level}. Hover or focus to view recommended next step.`);
+      bubble.style.setProperty('--accent', cast.group === 'low' ? '#42a889' : '#df8068');
+      bubble.style.setProperty('--pale', cast.group === 'low' ? '#edf8f3' : '#fff2ed');
+      bubble.innerHTML = `<span class="bubble-icon" aria-hidden="true">${cast.icon}</span><span class="bubble-name">${cast.name}</span><span class="bubble-risk" style="color:${cast.color};background:${cast.bg}">${cast.level}</span>`;
       const detail = document.createElement('div');
-      detail.id = `cast-detail-${index}`;
-      detail.className = 'cast-detail mt-3 w-64 rounded-xl bg-[#20364e] p-4 text-left text-xs leading-relaxed text-white shadow-lg';
-      detail.hidden = true;
-      detail.innerHTML = `<strong class="text-sky-200">Clinical interpretation</strong><p class="mt-1">${cast.summary}</p><strong class="mt-3 block text-sky-200">Recommended next step</strong><p class="mt-1">${cast.next}</p>`;
+      detail.className = 'cast-detail';
+      detail.innerHTML = `<strong class="text-sky-200">Recommended next step</strong><p class="mt-1">${cast.next}</p>`;
+      wrapper.appendChild(bubble);
       wrapper.appendChild(detail);
       return wrapper;
     }
-    casts.forEach((cast, index) => {
+    casts.forEach(cast => {
       const container = document.getElementById(cast.group === 'low' ? 'low-list' : 'high-list');
-      container.appendChild(makeBubble(cast, index));
+      container.appendChild(makeBubble(cast));
     });
   </script>
 </body>
