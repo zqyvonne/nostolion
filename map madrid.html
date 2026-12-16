@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Spain Logistics Animated Map</title>
+  <!-- 引入 Poppins 字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      background-color: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+    }
+    .map-container {
+      width: 850px;
+      background: #0f172a;
+      padding: 16px;
+      border-radius: 12px;
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+
+<div class="map-container">
+  <svg viewBox="0 0 850 580" width="850" height="580" style="display: block; font-family: 'Poppins', sans-serif;">
+    <style>
+      .hub-pulse { animation: pulse-ring 2.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
+      @keyframes pulse-ring { 
+        0% { transform: scale(0.8); opacity: 0.9; } 
+        70% { transform: scale(1.6); opacity: 0; } 
+        100% { transform: scale(0.8); opacity: 0; } 
+      }
+      .flowing-line { stroke-dasharray: 6 6; animation: stroke-flow 3s linear infinite; }
+      @keyframes stroke-flow { to { stroke-dashoffset: -24; } }
+      .city-label {
+        font-family: 'Poppins', sans-serif;
+        font-size: 56px; /* 原为 14，增大 4 倍 */
+        font-weight: 700;
+      }
+    </style>
+    <defs>
+      <linearGradient id="mapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1e293b"/>
+        <stop offset="100%" stop-color="#0f172a"/>
+      </linearGradient>
+      <!-- 小车整体放大 3 倍 -->
+      <g id="express-truck" transform="scale(3)">
+        <ellipse cx="0" cy="5" rx="7" ry="2" fill="rgba(0,0,0,0.5)"/>
+        <rect x="-8" y="-6" width="11" height="8" rx="1" fill="#f59e0b"/>
+        <path d="M3,-2 L7,-2 L9,1 L9,2 L3,2 Z" fill="#d97706"/>
+        <path d="M4,-1 L6.5,-1 L7.5,0.5 L4,0.5 Z" fill="#78350f"/>
+        <circle cx="-5" cy="2.5" r="1.8" fill="#1e293b" stroke="#ffffff" stroke-width="0.8"/>
+        <circle cx="5" cy="2.5" r="1.8" fill="#1e293b" stroke="#ffffff" stroke-width="0.8"/>
+      </g>
+    </defs>
+
+    <!-- 西班牙大陆与巴利阿里群岛轮廓 -->
+    <path d="M 120,85 C 135,78 185,82 230,80 C 275,78 340,70 385,82 C 415,90 465,115 505,130 C 545,145 615,160 635,175 C 650,185 660,205 640,230 C 620,255 580,285 570,310 C 560,335 550,370 525,400 C 500,430 460,470 425,495 C 390,520 345,535 315,525 C 285,515 260,490 240,465 C 220,440 230,410 220,380 C 210,350 195,310 198,270 C 200,230 180,195 160,175 C 140,155 110,125 105,100 Z" fill="url(#mapGrad)" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 680,290 C 695,280 710,290 705,305 C 700,315 680,310 680,290 Z M 650,320 C 660,310 670,325 660,335 C 650,340 645,330 650,320 Z" fill="url(#mapGrad)" stroke="#334155" stroke-width="2"/>
+
+    <!-- 各地诊所节点 -->
+    <circle cx="140" cy="115" r="4" fill="#94a3b8"/><circle cx="390" cy="95" r="4" fill="#94a3b8"/><circle cx="230" cy="340" r="4" fill="#94a3b8"/><circle cx="260" cy="450" r="4" fill="#94a3b8"/><circle cx="340" cy="505" r="4" fill="#94a3b8"/><circle cx="490" cy="420" r="4" fill="#94a3b8"/><circle cx="530" cy="320" r="4" fill="#94a3b8"/><circle cx="690" cy="298" r="4" fill="#94a3b8"/>
+
+    <!-- 物流路线 -->
+    <g stroke="#f59e0b" stroke-width="1.5" opacity="0.4" class="flowing-line" fill="none">
+      <path id="madr-nw" d="M 140,115 L 370,290"/><path id="madr-sw" d="M 260,450 L 370,290"/><path id="madr-se" d="M 490,420 L 370,290"/>
+    </g>
+    <g stroke="#38bdf8" stroke-width="1.5" opacity="0.4" class="flowing-line" fill="none">
+      <path id="barc-nw" d="M 140,115 L 590,210"/><path id="barc-sw" d="M 260,450 L 590,210"/><path id="barc-s" d="M 340,505 L 590,210"/>
+    </g>
+
+    <!-- 运动的小车 -->
+    <use href="#express-truck"><animateMotion dur="4.5s" repeatCount="indefinite" rotate="auto"><mpath href="#madr-nw"/></animateMotion></use>
+    <use href="#express-truck"><animateMotion dur="3.8s" repeatCount="indefinite" rotate="auto"><mpath href="#madr-sw"/></animateMotion></use>
+    <use href="#express-truck"><animateMotion dur="4.2s" repeatCount="indefinite" rotate="auto"><mpath href="#madr-se"/></animateMotion></use>
+    <use href="#express-truck"><animateMotion dur="5.0s" repeatCount="indefinite" rotate="auto"><mpath href="#barc-nw"/></animateMotion></use>
+    <use href="#express-truck"><animateMotion dur="4.0s" repeatCount="indefinite" rotate="auto"><mpath href="#barc-sw"/></animateMotion></use>
+    <use href="#express-truck"><animateMotion dur="3.5s" repeatCount="indefinite" rotate="auto"><mpath href="#barc-s"/></animateMotion></use>
+
+    <!-- Madrid & Barcelona 中心节点与城市名 -->
+    <g transform="translate(370, 290)">
+      <circle cx="0" cy="0" r="22" fill="#f59e0b" class="hub-pulse" />
+      <circle cx="0" cy="0" r="9" fill="#f59e0b" stroke="#ffffff" stroke-width="2.5" />
+      <text x="0" y="64" text-anchor="middle" fill="#ffffff" class="city-label">MADRID</text>
+    </g>
+    <g transform="translate(590, 210)">
+      <circle cx="0" cy="0" r="22" fill="#38bdf8" class="hub-pulse" />
+      <circle cx="0" cy="0" r="9" fill="#38bdf8" stroke="#ffffff" stroke-width="2.5" />
+      <text x="0" y="64" text-anchor="middle" fill="#ffffff" class="city-label">BARCELONA</text>
+    </g>
+  </svg>
+</div>
+
+</body>
+</html>
